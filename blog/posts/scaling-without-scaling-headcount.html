@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scaling Without Scaling Headcount: A Fractional DevOps Pod, Explained | DSRVM Blog</title>
+    <meta name="description" content="Hiring your first SRE costs £85k–£130k before they ship anything. A fractional DevOps pod (L1–L3) gives 50–200 person SaaS teams 24/7 cover, CI/CD depth and delivery capacity — for a flat monthly fee. Here's how it works, what it costs, and when the maths flips.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; line-height: 1.6; color: #1a1a2e; background: #fafafa; }
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+        header { text-align: center; padding: 2rem 0 1.5rem; }
+        .logo { max-height: 48px; }
+        .back { display: inline-block; margin-bottom: 1rem; color: #2563eb; text-decoration: none; }
+        .back:hover { text-decoration: underline; }
+        .post { background: white; border-radius: 12px; padding: 3rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-top: 1rem; }
+        .post-meta { display: flex; gap: 1.5rem; color: #6b7280; font-size: 0.875rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        h1 { font-size: 2.25rem; font-weight: 700; color: #1a1a2e; margin-bottom: 1.5rem; line-height: 1.2; }
+        h2 { font-size: 1.5rem; font-weight: 600; color: #1a1a2e; margin: 2rem 0 1rem; }
+        h3 { font-size: 1.125rem; font-weight: 600; color: #1a1a2e; margin: 1.5rem 0 0.5rem; }
+        p { margin-bottom: 1rem; color: #374151; }
+        ul, ol { margin: 1rem 0 1rem 1.5rem; color: #374151; }
+        li { margin-bottom: 0.5rem; }
+        .cta { display: inline-block; background: #1a1a2e; color: white; padding: 0.875rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 1.5rem; transition: background 0.2s; }
+        .cta:hover { background: #374151; }
+        .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .tier-card { background: #f9fafb; border-radius: 8px; padding: 1.5rem; border: 1px solid #e5e7eb; }
+        .tier-card h3 { font-size: 1.125rem; font-weight: 600; color: #1a1a2e; margin-bottom: 0.5rem; margin-top: 0; }
+        .tier-card p, .tier-card li { font-size: 0.875rem; color: #6b7280; }
+        .tier-card ul { margin: 0.5rem 0 0 1.25rem; }
+        .math-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
+        .math-table th, .math-table td { border: 1px solid #e5e7eb; padding: 0.6rem 0.75rem; text-align: left; }
+        .math-table th { background: #f9fafb; font-weight: 600; color: #1a1a2e; }
+        .math-table td { color: #374151; }
+        blockquote { border-left: 3px solid #2563eb; padding-left: 1rem; margin: 1.5rem 0; color: #374151; font-style: italic; }
+        footer { text-align: center; padding: 2rem; color: #9ca3af; font-size: 0.875rem; }
+        a { color: #2563eb; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        @media (max-width: 640px) {
+            .post { padding: 1.5rem; }
+            h1 { font-size: 1.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="../index.html"><img src="../images/dsrvmltd-logo.png" alt="DSRVM Limited" class="logo"></a>
+        </header>
+
+        <img src="../images/scaling-without-scaling-headcount.png" alt="Scaling Without Scaling Headcount" style="width:100%; border-radius:12px; margin-bottom:2rem;">
+
+        <a href="../index.html" class="back">&larr; Back to blog</a>
+
+        <article class="post">
+            <div class="post-meta">
+                <time datetime="2026-12-13">December 13, 2026</time>
+                <span>by DSRVM Team</span>
+                <span>Delivery &amp; DevOps</span>
+            </div>
+
+            <h1>Scaling Without Scaling Headcount: A Fractional DevOps Pod, Explained</h1>
+
+            <p>Most SaaS teams between 50 and 200 people hit the same wall at roughly the same moment. The product works. Customers are arriving. And the operational load — deploys that break, environments that drift, alerts nobody owns at 2 a.m., compliance reviews that stall every release — starts compounding faster than the roadmap. The standard advice is "hire an SRE." The honest maths usually says otherwise.</p>
+
+            <p>A strong platform or SRE hire in the UK costs &pound;85k&ndash;&pound;130k in base salary before employer costs, recruitment fees, tooling, and the four to six months it takes them to become productive in *your* stack. And one person cannot provide 24/7 cover, CI/CD depth, cloud architecture and compliance hardening at the same time. They shouldn't have to. This post explains the alternative we run at <strong>DSRVM Limited</strong>: a fractional DevOps pod, structured in three tiers.</p>
+
+            <h2>The three tiers of a DevOps pod</h2>
+            <div class="tiers">
+                <div class="tier-card">
+                    <h3>L1 — Operations &amp; first response</h3>
+                    <ul>
+                        <li>24/7 monitoring (synthetic + metrics)</li>
+                        <li>Alert triage, incident ticketing, runbooks</li>
+                        <li>Restarts, DNS/SSL checks, backup verification</li>
+                        <li><strong>Response SLA: &lt; 15 min (P1/P2)</strong></li>
+                    </ul>
+                </div>
+                <div class="tier-card">
+                    <h3>L2 — Remediation &amp; pipelines</h3>
+                    <ul>
+                        <li>Build/deploy failures, containers (Docker/K8s)</li>
+                        <li>Database, cache and environment administration</li>
+                        <li>Patching, certificates, staging/UAT parity</li>
+                        <li><strong>Response &lt; 30 min · fix target &lt; 4 hrs</strong></li>
+                    </ul>
+                </div>
+                <div class="tier-card">
+                    <h3>L3 — Architecture &amp; compliance</h3>
+                    <ul>
+                        <li>Infrastructure as Code (Terraform, Helm)</li>
+                        <li>HA, disaster recovery (RPO/RTO)</li>
+                        <li>SOC 2 / ISO 27001 / GDPR hardening</li>
+                        <li>FinOps + post-incident root-cause analysis</li>
+                    </ul>
+                </div>
+            </div>
+            <p>The tiers matter because scale-ups rarely need all three at full-time intensity. They need L1 *always*, L2 *most weeks*, and L3 *at the moments that decide funding rounds and enterprise deals*. A pod lets you buy that shape directly.</p>
+
+            <h2>The maths: pod vs. first SRE hire</h2>
+            <table class="math-table">
+                <tr><th></th><th>First in-house SRE</th><th>Fractional pod (DSRVM)</th></tr>
+                <tr><td>Annual cost</td><td>&pound;85k&ndash;&pound;130k base + on-costs (~&pound;105k&ndash;&pound;160k fully loaded)</td><td>From &pound;1,950/mo (Core) · &pound;3,850/mo (Professional) · &pound;6,500&ndash;&pound;9,500/mo (Enterprise)</td></tr>
+                <tr><td>Time to productive</td><td>4&ndash;6 months (hire + ramp)</td><td>Days &mdash; pod arrives with the playbooks</td></tr>
+                <tr><td>Cover</td><td>One person, business hours, holiday/sickness gaps</td><td>24/7 L1 rota; L2/L3 on SLA</td></tr>
+                <tr><td>Depth</td><td>One skill stack, learned on your budget</td><td>Multi-stack pod; L3 architecture + compliance included</td></tr>
+                <tr><td>Exit cost</td><td>Notice period, handover, rehire</td><td>Scale up, down, or stop monthly</td></tr>
+            </table>
+            <p>At 50&ndash;150 people, the pod usually wins on arithmetic alone: you get more coverage and more seniority for less than one mid-level hire. Past ~200 people with a mature platform team, in-house often wins &mdash; and a good pod will tell you that honestly, then stay on as the L3/compliance layer.</p>
+
+            <blockquote>The rule we give founders: hire when the platform *is* the product. Rent the pod while the product is still becoming one.</blockquote>
+
+            <h2>What "good" looks like in month one</h2>
+            <ul>
+                <li><strong>Week 1:</strong> monitoring + alert routing live; runbook inventory; staging parity report.</li>
+                <li><strong>Week 2&ndash;3:</strong> CI/CD failure taxonomy; certificate/backup verification automated; first FinOps quick wins.</li>
+                <li><strong>Week 4:</strong> incident-review cadence running; L3 backlog prioritised with your roadmap; compliance evidence pack started.</li>
+            </ul>
+            <p>No six-month discovery. No junior handoffs. Senior practitioners, a transparent backlog, and a monthly review against the SLAs above.</p>
+
+            <h2>Who this fits (and who it doesn't)</h2>
+            <p><strong>Fits:</strong> B2B SaaS and FinTech/RegTech teams of 50&ndash;200 shipping weekly, feeling deploy pain, environment drift, or enterprise security questionnaires they can't staff. Also LegalTech and HR-tech platforms where regulated delivery and admin automation are the same problem.</p>
+            <p><strong>Doesn't fit:</strong> teams whose platform is genuinely their differentiator and who already employ senior platform engineers — you need peers, not pods. We'll say so on the first call.</p>
+
+            <p>If your team is carrying operational load that should be shipping product, the cheapest useful next step is a 20-minute diagnostic: bring your worst deploy/incident story, we'll map it to tiers and tell you honestly whether a pod, a hire, or neither is the right answer.</p>
+
+            <p><a href="https://dsrvmltd.co.uk/" class="cta">Book a diagnostic call</a></p>
+
+            <p style="font-size:0.875rem; color:#6b7280;">Related: <a href="ai-auditing.html">AI Auditing: What It Means for Your Business</a> · <a href="paperclip-ai-running-dsrvm-limited.html">I Tried to Build DSRVM Limited Using Paperclip AI</a></p>
+        </article>
+
+        <footer>
+            <p>DSRVM Limited · Registered in England &amp; Wales · <a href="https://dsrvmltd.co.uk/privacy-policy.html">Privacy</a> · <a href="https://dsrvmltd.co.uk/terms.html">Terms</a></p>
+        </footer>
+    </div>
+</body>
+</html>

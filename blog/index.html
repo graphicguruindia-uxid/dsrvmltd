@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSRVM Blog | Digital Work, Designed & Delivered</title>
+    <meta name="description" content="DSRVM blog: notes on delivery management, UX and UI design, business analysis and AI workflow automation.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; line-height: 1.6; color: #1a1a2e; background: #fafafa; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+        header { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0 2rem; border-bottom: 1px solid #e5e7eb; margin-bottom: 2rem; }
+        .logo { max-height: 48px; }
+        .site-title { font-size: 1.5rem; font-weight: 700; color: #1a1a2e; }
+        .layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 2.5rem; align-items: start; }
+        .posts { min-width: 0; }
+        .post-card { background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 1.5rem; }
+        .post-card h2 { font-size: 1.5rem; font-weight: 600; color: #1a1a2e; margin-bottom: 0.5rem; line-height: 1.25; }
+        .post-card h2 a { color: #1a1a2e; text-decoration: none; }
+        .post-card h2 a:hover { color: #2563eb; }
+        .post-meta { color: #6b7280; font-size: 0.875rem; margin-bottom: 1rem; }
+        .post-excerpt { color: #374151; margin-bottom: 1rem; }
+        .read-more { color: #2563eb; font-weight: 600; text-decoration: none; }
+        .read-more:hover { text-decoration: underline; }
+        aside.archive { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); position: sticky; top: 1.5rem; }
+        .archive h2 { font-size: 1.125rem; font-weight: 600; color: #1a1a2e; margin-bottom: 1rem; }
+        .archive ul { list-style: none; margin: 0; padding: 0; }
+        .archive .year { font-weight: 600; color: #1a1a2e; margin-top: 0.75rem; }
+        .archive .year:first-child { margin-top: 0; }
+        .archive .month { font-weight: 500; color: #374151; margin: 0.5rem 0 0.25rem 0.75rem; }
+        .archive .post-link { margin: 0.25rem 0 0.25rem 1.5rem; font-size: 0.875rem; }
+        .archive .post-link a { color: #2563eb; text-decoration: none; }
+        .archive .post-link a:hover { text-decoration: underline; }
+        .archive .post-date { color: #9ca3af; }
+        footer { text-align: center; padding: 2rem; color: #9ca3af; font-size: 0.875rem; margin-top: 2rem; }
+        a { color: #2563eb; }
+        @media (max-width: 768px) {
+            .layout { grid-template-columns: 1fr; }
+            aside.archive { position: static; }
+            header { flex-direction: column; gap: 0.75rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="index.html"><img src="images/dsrvmltd-logo.png" alt="DSRVM Limited" class="logo"></a>
+            <span class="site-title">DSRVM Blog</span>
+        </header>
+
+        <div class="layout">
+            <main class="posts">
+                <article class="post-card">
+                    <h2><a href="posts/eu-ai-act-readiness-checklist.html">EU AI Act in 2027: The Readiness Checklist for UK SaaS Founders</a></h2>
+                    <div class="post-meta">December 23, 2026 &middot; by DSRVM Team</div>
+                    <p class="post-excerpt">If you sell SaaS into the EU, the AI Act is already a procurement filter. High-risk deadlines hit August 2026; Annex II follows in 2027. An inventory-first checklist — classification, conformity evidence, and what buyers actually ask for.</p>
+                    <a class="read-more" href="posts/eu-ai-act-readiness-checklist.html">Read more &rarr;</a>
+                </article>
+                <article class="post-card">
+                    <h2><a href="posts/scaling-without-scaling-headcount.html">Scaling Without Scaling Headcount: A Fractional DevOps Pod, Explained</a></h2>
+                    <div class="post-meta">December 13, 2026 &middot; by DSRVM Team</div>
+                    <p class="post-excerpt">Hiring your first SRE costs &pound;85k&ndash;&pound;130k before they ship anything. A fractional DevOps pod (L1&ndash;L3) gives 50&ndash;200 person SaaS teams 24/7 cover, CI/CD depth and delivery capacity &mdash; for a flat monthly fee. Here&rsquo;s how it works, what it costs, and when the maths flips.</p>
+                    <a class="read-more" href="posts/scaling-without-scaling-headcount.html">Read more &rarr;</a>
+                </article>
+                <article class="post-card">
+                    <h2><a href="posts/paperclip-ai-running-dsrvm-limited.html">I Tried to Build DSRVM Limited Using Paperclip AI &mdash; Here's What It Achieved</a></h2>
+                    <div class="post-meta">November 15, 2026 &middot; by DSRVM Team</div>
+                    <p class="post-excerpt">How I used Paperclip AI to run DSRVM Limited with a team of agents &mdash; CEO, CTO, CMO and UX Designer &mdash; with an org chart, heartbeats, tickets and hard cost limits. What it actually achieved, and where it fell short.</p>
+                    <a class="read-more" href="posts/paperclip-ai-running-dsrvm-limited.html">Read more &rarr;</a>
+                </article>
+                <article class="post-card">
+                    <h2><a href="posts/ai-auditing.html">AI Auditing: What It Means for Your Business (and Why You Should Care)</a></h2>
+                    <div class="post-meta">November 15, 2026 &middot; by DSRVM Team</div>
+                    <p class="post-excerpt">AI is now embedded in everyday business tools. An AI audit helps you know what is running, what data it touches, and whether it is safe, fair and compliant. A practical guide for SMEs.</p>
+                    <a class="read-more" href="posts/ai-auditing.html">Read more &rarr;</a>
+                </article>
+                <article class="post-card">
+                    <h2><a href="posts/launching-dsrvm-limited.html">Launching DSRVM Limited: Senior-Led Digital Delivery for the AI Era</a></h2>
+                    <div class="post-meta">November 10, 2026 &middot; by DSRVM Team</div>
+                    <p class="post-excerpt">Today marks the official launch of DSRVM Limited — a UK-based consultancy helping SMEs, startups, and technology companies get their digital work designed, delivered, and automated through senior-led delivery management, UX and UI design, business analysis, and AI workflow automation.</p>
+                    <a class="read-more" href="posts/launching-dsrvm-limited.html">Read more &rarr;</a>
+                </article>
+            </main>
+
+            <aside class="archive" aria-label="Blog archive navigation">
+                <h2>Archive</h2>
+                <ul>
+                    <li class="year">2026
+                        <ul>
+                            <li class="month">December
+                                <ul>
+                                    <li class="post-link">
+                                        <a href="posts/eu-ai-act-readiness-checklist.html">EU AI Act in 2027: The Readiness Checklist for UK SaaS Founders</a>
+                                        <span class="post-date"> - December 23, 2026</span>
+                                    </li>
+                                    <li class="post-link">
+                                        <a href="posts/scaling-without-scaling-headcount.html">Scaling Without Scaling Headcount: A Fractional DevOps Pod, Explained</a>
+                                        <span class="post-date"> - December 13, 2026</span>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="month">November
+                                <ul>
+                                    <li class="post-link">
+                                        <a href="posts/paperclip-ai-running-dsrvm-limited.html">I Tried to Build DSRVM Limited Using Paperclip AI &mdash; Here's What It Achieved</a>
+                                        <span class="post-date"> - November 15, 2026</span>
+                                    </li>
+                                    <li class="post-link">
+                                        <a href="posts/ai-auditing.html">AI Auditing: What It Means for Your Business (and Why You Should Care)</a>
+                                        <span class="post-date"> - November 15, 2026</span>
+                                    </li>
+                                    <li class="post-link">
+                                        <a href="posts/launching-dsrvm-limited.html">Launching DSRVM Limited: Senior-Led Digital Delivery for the AI Era</a>
+                                        <span class="post-date"> - November 10, 2026</span>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </aside>
+        </div>
+
+        <footer>
+            <p>DSRVM Limited · Registered in England & Wales · <a href="https://dsrvmltd.co.uk/privacy-policy.html">Privacy</a> · <a href="https://dsrvmltd.co.uk/terms.html">Terms</a></p>
+            <p>Follow us on <a href="https://linkedin.com/company/dsrvm-limited" target="_blank">LinkedIn</a> for updates and insights.</p>
+        </footer>
+    </div>
+</body>
+</html>

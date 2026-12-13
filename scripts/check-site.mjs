@@ -11,8 +11,10 @@
  *     to a real element id in that page
  *   - every local href/src in every page resolves to an existing file
  *   - every inline JSON-LD block parses as JSON
-  *   - the HR Automation offer is present on the site
+ *   - the HR Automation offer is present on the site
  *   - Cloudflare Pages deploy files present (_headers, wrangler.toml)
+ *   - blog/ hosted under /blog/ (index + posts), blog local links resolve,
+ *     every root page footer links to /blog/index.html (GRA-43)
  */
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -26,6 +28,22 @@ const CANONICAL = `www.${DOMAIN}`;
 const read = (p) => readFileSync(p, 'utf8');
 const htmlFiles = readdirSync(ROOT).filter((f) => f.endsWith('.html'));
 const assets = readdirSync(ROOT).filter((f) => !f.endsWith('.html'));
+
+// --- GRA-43: blog hosted under blog/ (served at /blog/index.html) ---
+const BLOG_DIR = join(ROOT, 'blog');
+const BLOG_POSTS = [
+  'ai-auditing.html',
+  'eu-ai-act-readiness-checklist.html',
+  'launching-dsrvm-limited.html',
+  'paperclip-ai-running-dsrvm-limited.html',
+  'scaling-without-scaling-headcount.html',
+];
+const blogHtmlFiles = [];
+if (existsSync(BLOG_DIR)) {
+  for (const f of readdirSync(BLOG_DIR).filter((f) => f.endsWith('.html'))) blogHtmlFiles.push(join(BLOG_DIR, f));
+  const postsDir = join(BLOG_DIR, 'posts');
+  if (existsSync(postsDir)) for (const f of readdirSync(postsDir).filter((f) => f.endsWith('.html'))) blogHtmlFiles.push(join(postsDir, f));
+}
 
 const failures = [];
 const check = (label, fn) => {
@@ -128,6 +146,48 @@ check('HR Automation offer is present', () => {
 check('expected deploy files present', () => {
   for (const f of ['robots.txt', 'sitemap.xml', 'CNAME', 'BingSiteAuth.xml', '_headers', 'wrangler.toml']) {
     assert.ok(existsSync(join(ROOT, f)), `missing ${f}`);
+  }
+});
+
+// 9. GRA-43: blog hosted under blog/ — index + expected posts exist
+check('blog index and posts present (GRA-43)', () => {
+  assert.ok(existsSync(join(BLOG_DIR, 'index.html')), 'blog/index.html missing');
+  for (const p of BLOG_POSTS) {
+    assert.ok(existsSync(join(BLOG_DIR, 'posts', p)), `blog/posts/${p} missing`);
+  }
+});
+
+// 10. GRA-43: every local href/src inside blog/ resolves (relative to blog/)
+check('every local href/src inside blog/ resolves (GRA-43)', () => {
+  for (const abs of blogHtmlFiles) {
+    const html = read(abs);
+    const refs = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
+    for (const ref of refs) {
+      if (/^(https?:|mailto:|tel:|data:|javascript:|#|\/\/)/.test(ref)) continue;
+      const [pathPart] = ref.split('#');
+      if (!pathPart) continue; // same-page anchor; blog pages have none needing root ids
+      if (pathPart.startsWith('/')) {
+        const file = pathPart.replace(/^\//, '');
+        assert.ok(existsSync(join(ROOT, file)), `${abs}: missing "${ref}"`);
+      } else {
+        const resolved = join(dirname(abs), pathPart);
+        assert.ok(existsSync(resolved), `${abs}: missing "${ref}"`);
+      }
+    }
+  }
+});
+
+// 11. GRA-43: footer Blog link on every root page + blog URLs in sitemap
+check('footer Blog link + sitemap blog URLs (GRA-43)', () => {
+  for (const f of htmlFiles) {
+    const html = read(join(ROOT, f));
+    const footIdx = html.indexOf('<footer>');
+    assert.ok(footIdx >= 0, `${f}: no <footer> found`);
+    const foot = html.slice(footIdx);
+    assert.ok(foot.includes('href="/blog/index.html"'), `${f}: footer missing Blog link`);
+  }
+  for (const u of ['/blog/index.html', ...BLOG_POSTS.map((p) => `/blog/posts/${p}`)]) {
+    assert.ok(sitemapLocs.some((l) => l.includes(u)), `sitemap missing ${u}`);
   }
 });
 

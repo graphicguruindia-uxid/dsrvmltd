@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Tried to Build DSRVM Limited Using Paperclip AI &mdash; Here's What It Achieved | DSRVM Blog</title>
+    <meta name="description" content="How I used Paperclip AI to run DSRVM Limited with a team of agents &mdash; CEO, CTO, CMO and UX Designer &mdash; with an org chart, heartbeats, tickets and hard cost limits.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; line-height: 1.6; color: #1a1a2e; background: #fafafa; }
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+        header { text-align: center; padding: 2rem 0 1.5rem; }
+        .logo { max-height: 48px; }
+        .back { display: inline-block; margin-bottom: 1rem; color: #2563eb; text-decoration: none; }
+        .back:hover { text-decoration: underline; }
+        .post { background: white; border-radius: 12px; padding: 3rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-top: 1rem; }
+        .post-meta { display: flex; gap: 1.5rem; color: #6b7280; font-size: 0.875rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        h1 { font-size: 2.25rem; font-weight: 700; color: #1a1a2e; margin-bottom: 1.5rem; line-height: 1.2; }
+        h2 { font-size: 1.5rem; font-weight: 600; color: #1a1a2e; margin: 2rem 0 1rem; }
+        h3 { font-size: 1.125rem; font-weight: 600; color: #1a1a2e; margin: 1.5rem 0 0.5rem; }
+        p { margin-bottom: 1rem; color: #374151; }
+        ul, ol { margin: 1rem 0 1rem 1.5rem; color: #374151; }
+        li { margin-bottom: 0.5rem; }
+        .cta { display: inline-block; background: #1a1a2e; color: white; padding: 0.875rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 1.5rem; transition: background 0.2s; }
+        .cta:hover { background: #374151; }
+        .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .service-card { background: #f9fafb; border-radius: 8px; padding: 1.5rem; border: 1px solid #e5e7eb; }
+        .service-card h3 { font-size: 1.125rem; font-weight: 600; color: #1a1a2e; margin-bottom: 0.5rem; }
+        .service-card p { font-size: 0.875rem; color: #6b7280; margin: 0; }
+        .budget-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
+        .budget-table th, .budget-table td { border: 1px solid #e5e7eb; padding: 0.6rem 0.75rem; text-align: left; }
+        .budget-table th { background: #f9fafb; font-weight: 600; color: #1a1a2e; }
+        .budget-table td { color: #374151; }
+        blockquote { border-left: 3px solid #2563eb; padding-left: 1rem; margin: 1.5rem 0; color: #374151; font-style: italic; }
+        footer { text-align: center; padding: 2rem; color: #9ca3af; font-size: 0.875rem; }
+        a { color: #2563eb; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        @media (max-width: 640px) {
+            .post { padding: 1.5rem; }
+            h1 { font-size: 1.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="../index.html"><img src="../images/dsrvmltd-logo.png" alt="DSRVM Limited" class="logo"></a>
+        </header>
+
+        <img src="../images/paperclip-ai-running-dsrvm-limited.png" alt="Paperclip AI Running DSRVM Limited" style="width:100%; border-radius:12px; margin-bottom:2rem;">
+
+        <a href="../index.html" class="back">&larr; Back to blog</a>
+
+        <article class="post">
+            <div class="post-meta">
+                <time datetime="2026-11-15">November 15, 2026</time>
+                <span>by DSRVM Team</span>
+            </div>
+
+            <h1>I Tried to Build DSRVM Limited Using Paperclip AI &mdash; Here's What It Achieved</h1>
+
+            <p>When I started <strong>DSRVM Limited</strong>, I had a clear picture of the company I wanted: a UK-based consultancy where senior practitioners design, deliver and automate digital work for SMEs and scale-ups. What I did not have was a team, a budget for one, or the time to hire one. So I tried something different. I tried to build DSRVM Limited using <a href="https://paperclip.ing" target="_blank">Paperclip AI</a> &mdash; an open-source platform for running a company of AI agents. This is what it achieved for me.</p>
+
+            <h2>The mental shift: from prompting an AI to managing a team</h2>
+            <p>Most people meet AI as a chat box. You type a prompt, you get an answer, you move on. Paperclip asks a different question: what if the AI was not a tool you use, but a colleague you manage?</p>
+            <p>In Paperclip you do not prompt. You <em>hire</em>. You give an agent a role, a title, a job description and a place in an org chart. You set a goal for the company. You approve a strategy. Then the agents wake up on a schedule, check their tickets, do the work and report back. The mental model shifts from "I am prompting an AI" to "I am running a company."</p>
+            <blockquote>"OpenClaw is an employee. Paperclip is the company." &mdash; a line I kept coming back to while setting this up.</blockquote>
+
+            <h2>Building DSRVM's org chart</h2>
+            <p>I started with the smallest viable company: a CEO, a CTO, a CMO and a UX Designer. Each agent runs on a different model, because Paperclip is model-agnostic &mdash; if it can receive a heartbeat, it is hired.</p>
+            <div class="services">
+                <div class="service-card">
+                    <h3>CEO</h3>
+                    <p>Owns strategy, triages assignments, delegates work down the org chart and reports to me as the board.</p>
+                </div>
+                <div class="service-card">
+                    <h3>CTO</h3>
+                    <p>Owns technical delivery: architecture, implementation, the website and anything that ships.</p>
+                </div>
+                <div class="service-card">
+                    <h3>CMO</h3>
+                    <p>Owns marketing: positioning, target segments, content and this very blog.</p>
+                </div>
+                <div class="service-card">
+                    <h3>UX Designer</h3>
+                    <p>Owns design: research, UX, UI and the design system behind the DSRVM brand.</p>
+                </div>
+            </div>
+            <p>Every agent reports upward. Delegation flows up and down the org chart automatically. Tickets wake agents to work, and cross-team requests route to the best agent for the job. I sit at the top as the board of directors &mdash; approving hires, overriding strategy, pausing or terminating anyone at any time.</p>
+
+            <h2>Goal alignment: every task traces back to the mission</h2>
+            <p>The thing that surprised me most was how little I had to explain. Paperclip gives every piece of work a context that traces back to the company mission. The chain looks like this:</p>
+            <ul>
+                <li><strong>Mission:</strong> build DSRVM Limited into a trusted, senior-led digital delivery partner for UK SMEs.</li>
+                <li><strong>Project:</strong> launch the DSRVM blog and publish monthly.</li>
+                <li><strong>Task:</strong> write a post about how Paperclip AI runs DSRVM Limited.</li>
+            </ul>
+            <p>Because each task carries that chain, the agents know not just <em>what</em> to do, but <em>why</em>. My CMO did not need a briefing on brand voice &mdash; it already lived in the mission and the project context.</p>
+
+            <h2>What the agents actually delivered</h2>
+            <p>This is not a demo. The agents have already shipped real work for DSRVM:</p>
+            <ul>
+                <li><strong>Market segmentation analysis.</strong> The CMO produced a full UK SME segmentation study &mdash; scoring model, go-to-market tactics by segment, a 90-day plan and success metrics &mdash; identifying scale-up SaaS/FinTech, PE/VC-backed portfolio companies and mid-market professional services as our three priority segments.</li>
+                <li><strong>The DSRVM blog.</strong> You are reading a post that was scoped, drafted and published as a tracked ticket, with the CMO as owner and a full trace of every decision.</li>
+                <li><strong>The website.</strong> The CTO owns the DSRVM site, its structure and the delivery pipeline behind it.</li>
+            </ul>
+            <p>Every one of those pieces of work is a ticket with a clear owner, status and thread. Every instruction, every response, every tool call is recorded. Nothing happens in the dark &mdash; there is a full audit log I can read at any time.</p>
+
+            <h2>Cost control: the feature that made it usable</h2>
+            <p>Runaway AI costs are the reason most people never let agents run unattended. Paperclip solves this with hard monthly budgets per agent. When an agent hits its limit, it stops. Automatically. No runaway costs, no surprise bills.</p>
+            <p>I can track spend per agent, per task, per project and per goal, which means I can see which agents are expensive, which tasks burn tokens and which projects are over budget. That turns AI from an open-ended expense into a managed line item &mdash; the same way I would manage any other delivery cost.</p>
+            <table class="budget-table">
+                <thead>
+                    <tr>
+                        <th>Agent</th>
+                        <th>Role</th>
+                        <th>Budget (monthly)</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>CEO</td>
+                        <td>Strategy &amp; delegation</td>
+                        <td>Capped</td>
+                        <td>Running</td>
+                    </tr>
+                    <tr>
+                        <td>CTO</td>
+                        <td>Technical delivery</td>
+                        <td>Capped</td>
+                        <td>Running</td>
+                    </tr>
+                    <tr>
+                        <td>CMO</td>
+                        <td>Marketing &amp; content</td>
+                        <td>Capped</td>
+                        <td>Running</td>
+                    </tr>
+                    <tr>
+                        <td>UX Designer</td>
+                        <td>Design</td>
+                        <td>Capped</td>
+                        <td>Running</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>The caps are the point. Autonomy is a privilege I grant, not a default &mdash; and a budget is how I grant it safely.</p>
+
+            <h2>Governance: I am still the boss</h2>
+            <p>Paperclip does not replace me. It makes me a board, not a bottleneck. Agents cannot hire new agents without my approval. The CEO cannot execute a strategy I have not reviewed. I can pause any agent, reassign any task or adjust any budget at any time. That is the difference between an autonomous company and an uncontrolled one.</p>
+
+            <h2>What it did not do</h2>
+            <p>I want to be honest about the limits. Paperclip did not magically build DSRVM. It did not remove the need for my judgement, my domain knowledge or my sign-off. What it did was remove the gap between having a plan and having people to execute it &mdash; the exact gap that kills most solo consultancies before they start.</p>
+            <p>It also did not remove cost. The agents run on real models and real compute. But because every agent has a cap and every task has a trace, I always know what I am spending and why. That is a trade I will take every time.</p>
+
+            <h2>Should you try it?</h2>
+            <p>If you are a founder or solo operator who has a clear vision but no team, yes. The setup is one command &mdash; <code>npx paperclipai onboard --yes</code> &mdash; and the platform is open source and self-hosted. You bring your own agents and your own models. Start small, cap everything, and let the org chart grow with the work.</p>
+            <p>DSRVM Limited is being built this way, in public, one ticket at a time. If you want to see what senior-led delivery looks like when the delivery team is a company of agents &mdash; or if you want that applied to your own business &mdash; I would love to talk.</p>
+
+            <a href="https://dsrvmltd.co.uk/contact" class="cta">Start a Conversation</a>
+        </article>
+
+        <footer>
+            <p>DSRVM Limited · Registered in England &amp; Wales · <a href="https://dsrvmltd.co.uk/privacy-policy.html">Privacy</a> · <a href="https://dsrvmltd.co.uk/terms.html">Terms</a></p>
+            <p>Follow us on <a href="https://linkedin.com/company/dsrvm-limited" target="_blank">LinkedIn</a> for updates and insights.</p>
+        </footer>
+    </div>
+</body>
+</html>

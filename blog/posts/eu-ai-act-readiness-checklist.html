@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EU AI Act in 2027: The Readiness Checklist for UK SaaS Founders | DSRVM Blog</title>
+    <meta name="description" content="The EU AI Act applies to UK companies selling into the EU. High-risk deadlines hit August 2026 and August 2027. A practical checklist for SaaS founders — inventory, classification, conformity, and the evidence your buyers and regulators will ask for.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif; line-height: 1.6; color: #1a1a2e; background: #fafafa; }
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+        header { text-align: center; padding: 2rem 0 1.5rem; }
+        .logo { max-height: 48px; }
+        .back { display: inline-block; margin-bottom: 1rem; color: #2563eb; text-decoration: none; }
+        .back:hover { text-decoration: underline; }
+        .post { background: white; border-radius: 12px; padding: 3rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-top: 1rem; }
+        .post-meta { display: flex; gap: 1.5rem; color: #6b7280; font-size: 0.875rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        h1 { font-size: 2.25rem; font-weight: 700; color: #1a1a2e; margin-bottom: 1.5rem; line-height: 1.2; }
+        h2 { font-size: 1.5rem; font-weight: 600; color: #1a1a2e; margin: 2rem 0 1rem; }
+        h3 { font-size: 1.125rem; font-weight: 600; color: #1a1a2e; margin: 1.5rem 0 0.5rem; }
+        p { margin-bottom: 1rem; color: #374151; }
+        ul, ol { margin: 1rem 0 1rem 1.5rem; color: #374151; }
+        li { margin-bottom: 0.5rem; }
+        .cta { display: inline-block; background: #1a1a2e; color: white; padding: 0.875rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 1.5rem; transition: background 0.2s; }
+        .cta:hover { background: #374151; }
+        .checklist { background: #f9fafb; border-radius: 8px; padding: 1.5rem; border: 1px solid #e5e7eb; margin: 1.5rem 0; }
+        .checklist h3 { margin-top: 0; }
+        .checklist ul { margin: 0; padding-left: 1.5rem; }
+        .checklist li { position: relative; padding-left: 1.5rem; margin-bottom: 0.75rem; }
+        .checklist li::before { content: "☐"; position: absolute; left: 0; color: #2563eb; font-size: 1.25rem; }
+        .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+        .timeline-item { background: #f9fafb; border-radius: 8px; padding: 1rem; border: 1px solid #e5e7eb; text-align: center; }
+        .timeline-date { font-weight: 700; color: #2563eb; font-size: 1.125rem; display: block; margin-bottom: 0.25rem; }
+        .timeline-label { font-size: 0.875rem; color: #6b7280; }
+        .warning-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 1rem 1.5rem; margin: 1.5rem 0; color: #92400e; }
+        .warning-box strong { color: #78350f; }
+        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem; }
+        th, td { border: 1px solid #e5e7eb; padding: 0.6rem 0.75rem; text-align: left; }
+        th { background: #f9fafb; font-weight: 600; color: #1a1a2e; }
+        td { color: #374151; }
+        blockquote { border-left: 3px solid #2563eb; padding-left: 1rem; margin: 1.5rem 0; color: #374151; font-style: italic; }
+        footer { text-align: center; padding: 2rem; color: #9ca3af; font-size: 0.875rem; }
+        a { color: #2563eb; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        @media (max-width: 640px) {
+            .post { padding: 1.5rem; }
+            h1 { font-size: 1.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="../index.html"><img src="../images/dsrvmltd-logo.png" alt="DSRVM Limited" class="logo"></a>
+        </header>
+
+        <img src="../images/eu-ai-act-readiness-checklist.png" alt="EU AI Act Readiness Checklist" style="width:100%; border-radius:12px; margin-bottom:2rem;">
+
+        <a href="../index.html" class="back">&larr; Back to blog</a>
+
+        <article class="post">
+            <div class="post-meta">
+                <time datetime="2026-12-23">December 23, 2026</time>
+                <span>by DSRVM Team</span>
+                <span>Compliance &amp; AI Governance</span>
+            </div>
+
+            <h1>EU AI Act in 2027: The Readiness Checklist for UK SaaS Founders</h1>
+
+            <p>If you're a UK SaaS founder selling into the EU — or planning to — the EU AI Act isn't abstract regulation. It's a procurement filter. Enterprise buyers are already adding AI Act compliance to security questionnaires. RFPs reference it. The longer you wait, the more it costs to retrofit.</p>
+
+            <p>The Regulation entered into force on <strong>2 August 2024</strong>. The deadlines that matter for most B2B SaaS companies are staggered. This post gives you a practical checklist — inventory, classification, conformity, and the evidence packs your buyers and auditors will ask for — so you can decide what to build now, what to document, and what to delegate.</p>
+
+            <div class="warning-box">
+                <strong>UK-specific note:</strong> The AI Act applies extraterritorially. If your system is <em>placed on the market</em> or <em>put into service</em> in the EU — even by an EU customer using your UK-hosted SaaS — you're in scope. UK GDPR already governs personal data; the AI Act adds product-safety obligations on top.
+            </div>
+
+            <h2>The deadlines that matter for SaaS</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-date">2 Feb 2025</span>
+                    <span class="timeline-label">Prohibited practices ban (Art. 5)</span>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">2 Aug 2025</span>
+                    <span class="timeline-label">GPAI model obligations (Chapter V)</span>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date"><strong>2 Aug 2026</strong></span>
+                    <span class="timeline-label"><strong>High-risk (Annex III) — CV screening, credit scoring, biometrics, education, critical infra</strong></span>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-date">2 Aug 2027</span>
+                    <span class="timeline-label">High-risk (Annex II) — medical devices, machinery, toys, etc.</span>
+                </div>
+            </div>
+
+            <p>For most UK B2B SaaS teams, the <strong>2 August 2026 deadline for Annex III high-risk systems has already passed</strong>. If your product does CV ranking, credit/insurance scoring, biometric verification, or workforce management — you're late. The 2027 deadline (Annex II) catches SaaS embedded in regulated hardware/medical products. GPAI obligations (if you fine-tune or deploy foundation models) started August 2025.</p>
+
+            <h2>Step 0 — Inventory every AI system you ship</h2>
+
+            <p>You can't classify what you haven't listed. Most SaaS companies undercount because they treat "AI" as one feature. The Act defines an <em>AI system</em> broadly (Art. 3(1)): any system that infers from inputs to generate outputs — including rules-based logic if it "learns" or "adapts."</p>
+
+            <div class="checklist">
+                <h3>Inventory checklist</h3>
+                <ul>
+                    <li>List every model, heuristic, or third-party API that influences a user-facing decision (ranking, scoring, routing, flagging, generating).</li>
+                    <li>Record: internal name, purpose, training data sources, deployment environment (your cloud / customer VPC / edge), and whether it's proprietary or third-party.</li>
+                    <li>Flag any system that touches: hiring/HR, credit/insurance, biometrics, education/admissions, critical infrastructure, law enforcement, migration/asylum, justice/democratic processes.</li>
+                    <li>Note GPAI dependencies — do you call OpenAI, Anthropic, Mistral, or fine-tune open models? Provider obligations (Art. 53) may cascade to you as a downstream deployer.</li>
+                </ul>
+            </div>
+
+            <h2>Step 1 — Classify risk tier (Unacceptable / High / Limited / Minimal)</h2>
+
+            <p>The Act's risk pyramid determines your obligation set. For SaaS, the borderline is usually <strong>High-risk (Annex III)</strong> vs <strong>Limited risk (transparency only)</strong>.</p>
+
+            <table>
+                <thead>
+                    <tr><th>Tier</th><th>Typical SaaS examples</th><th>Core obligations</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Unacceptable (Art. 5)</td><td>Social scoring, real-time biometric ID in public spaces, subliminal manipulation</td><td>Banned — remove or geofence out of EU</td></tr>
+                    <tr><td>High-risk (Annex III)</td><td>CV screening, credit/insurance scoring, biometric verification, edtech assessment, workforce monitoring, pricing optimisation for essential services</td><td>Conformity assessment, QMS, technical documentation, post-market monitoring, EU declaration of conformity, CE marking, registration in EU database</td></tr>
+                    <tr><td>Limited risk (Art. 50)</td><td>Chatbots, content generation, recommendation engines, spam filters</td><td>Transparency: inform users they're interacting with AI; label synthetic content</td></tr>
+                    <tr><td>Minimal risk</td><td>Internal analytics, code assistants, spam detection, non-user-facing optimisation</td><td>Voluntary codes of conduct only</td></tr>
+                </tbody>
+            </table>
+
+            <blockquote>Practical test: if your EU buyer would need to run a DPIA (Data Protection Impact Assessment) for your feature under GDPR, there's a strong chance it's High-risk under the AI Act too.</blockquote>
+
+            <h2>Step 2 — If High-risk: the conformity evidence pack</h2>
+
+            <p>This is what enterprise procurement teams and notified bodies will request. Start collecting now — retrofitting takes 3–6 months.</p>
+
+            <div class="checklist">
+                <h3>High-risk conformity evidence (Articles 9–17, Annex IV)</h3>
+                <ul>
+                    <li><strong>Risk management system (Art. 9):</strong> Documented lifecycle risk analysis — intended purpose, foreseeable misuse, residual risks, mitigation measures, post-market monitoring plan.</li>
+                    <li><strong>Data governance (Art. 10):</strong> Training/validation/testing data sets — provenance, representativeness, completeness, bias assessment, data protection impact assessment linkage.</li>
+                    <li><strong>Technical documentation (Art. 11, Annex IV):</strong> System architecture, data flows, model cards, performance metrics (accuracy, robustness, cybersecurity), versioning, change logs.</li>
+                    <li><strong>Record-keeping / logging (Art. 12):</strong> Automated event logs for traceability — input data, outputs, model versions, user interactions — retained per sector rules (typically 6–12 months minimum).</li>
+                    <li><strong>Transparency & user information (Art. 13):</strong> Instructions for use: intended purpose, accuracy metrics, known limitations, human oversight measures, maintenance/care instructions.</li>
+                    <li><strong>Human oversight (Art. 14):</strong> Designed-in oversight interface — override, interrupt, disregard — with documented handoff procedures.</li>
+                    <li><strong>Accuracy, robustness, cybersecurity (Art. 15):</strong> Benchmarked performance on representative data; adversarial testing; monitoring for drift; incident response playbook.</li>
+                    <li><strong>Quality management system (Art. 17):</strong> Documented procedures for design control, supplier management, incident reporting, corrective actions, internal audits.</li>
+                    <li><strong>Conformity assessment (Art. 43):</strong> Self-assessment (most Annex III) or notified body (Annex II, some biometrics). Outputs: EU Declaration of Conformity, CE marking, registration in EU database.</li>
+                    <li><strong>Post-market monitoring (Art. 72):</strong> Plan for collecting field data, handling incidents, reporting serious incidents to market surveillance authorities within 15 days.</li>
+                </ul>
+            </div>
+
+            <h2>Step 3 — GPAI / foundation model dependencies</h2>
+
+            <p>If you integrate GPT-4, Claude, Mistral, or fine-tune Llama, you're a <em>deployer</em> (Art. 3(4)). Provider obligations (Art. 53) sit with the model maker, but you must:</p>
+
+            <ul>
+                <li>Obtain and retain the provider's technical documentation and instructions for use.</li>
+                <li>Ensure human oversight is feasible for your use case (Art. 14).</li>
+                <li>Monitor for downstream risks — hallucinations, bias, security — and feed findings back to the provider.</li>
+                <li>If you <em>fine-tune</em> a GPAI model and place it on the EU market, you may become a <em>provider</em> of a modified GPAI — triggering full Chapter V obligations.</li>
+            </ul>
+
+            <h2>Step 4 — The procurement reality: what buyers ask for today</h2>
+
+            <p>We see this in live RFIs/RFPs (our GRA-24 pack tracks it). The questions SaaS buyers ask:</p>
+
+            <table>
+                <thead>
+                    <tr><th>Buyer question</th><th>What they're really checking</th><th>Your evidence</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>"Is your AI system High-risk under the EU AI Act?"</td><td>Classification discipline</td><td>Documented risk tier rationale + Annex III mapping</td></tr>
+                    <tr><td>"Share your conformity assessment / declaration of conformity"</td><td>Legal readiness</td><td>Signed DoC, CE mark, EU database registration number</td></tr>
+                    <tr><td>"How do you monitor model drift and bias in production?"</td><td>Post-market monitoring (Art. 72)</td><td>Monitoring dashboards, drift thresholds, incident log</td></tr>
+                    <tr><td>"What human oversight controls exist?"</td><td>Art. 14 compliance</td><td>Override workflows, escalation paths, audit logs</td></tr>
+                    <tr><td>"Describe your training data governance"</td><td>Art. 10 + GDPR overlap</td><td>Data sheets, DPIA linkage, bias test results</td></tr>
+                    <tr><td>"Who is your EU authorised representative?"</td><td>Art. 22 (non-EU providers)</td><td>Appointed rep details (mandatory if no EU establishment)</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Step 5 — Build the compliance backlog (90-day sprint)</h2>
+
+            <p>Don't boil the ocean. Sequence the work to unblock revenue conversations first.</p>
+
+            <div class="checklist">
+                <h3>90-day AI Act readiness sprint</h3>
+                <ul>
+                    <li><strong>Days 1–14:</strong> Complete inventory (Step 0) + risk classification (Step 1). Output: one-page risk register per AI system.</li>
+                    <li><strong>Days 15–30:</strong> Gap analysis on High-risk systems — which Art. 9–17 artefacts exist, which are missing. Prioritise: technical documentation → risk management → logging → QMS.</li>
+                    <li><strong>Days 31–60:</strong> Build the missing artefacts. Use templates (ISO 42001, IEC 62304 analogues) to avoid reinventing. Pair each artefact with an owner and a review date.</li>
+                    <li><strong>Days 61–75:</strong> Run a mock conformity assessment (internal or external). Fix critical gaps. Draft EU Declaration of Conformity.</li>
+                    <li><strong>Days 76–90:</strong> Register High-risk systems in EU database (when live). Prepare buyer-facing compliance one-pager. Wire into RFI/RFP response library (GRA-24 pack).</li>
+                </ul>
+            </div>
+
+            <h2>Where DSRVM fits</h2>
+
+            <p>We don't do legal advice — we do <em>delivery</em>. The evidence packs above are engineering artefacts: architecture docs, data sheets, test logs, monitoring dashboards, runbooks, incident procedures. That's the L3 tier of our DevOps pod (Architecture &amp; Assurance). We:</p>
+
+            <ul>
+                <li>Design the logging, monitoring, and drift-detection pipelines Art. 12/15/72 require.</li>
+                <li>Build the CI/CD gates that enforce versioned, auditable model deployments.</li>
+                <li>Produce the monthly compliance evidence packs your buyers and auditors expect.</li>
+                <li>Run the mock conformity assessment so you walk into procurement with a signed DoC, not a spreadsheet of gaps.</li>
+            </ul>
+
+            <p>If you're facing an EU enterprise deal that hinges on AI Act readiness, the cheapest useful next step is a <strong>20-minute diagnostic</strong>: bring your AI inventory (or we'll help you build it), we'll map it to risk tiers, and tell you honestly what's a sprint, what's a quarter, and what can wait.</p>
+
+            <p><a href="https://dsrvmltd.co.uk/" class="cta">Book a diagnostic call</a></p>
+
+            <p style="font-size:0.875rem; color:#6b7280;">Related: <a href="scaling-without-scaling-headcount.html">Scaling Without Scaling Headcount: A Fractional DevOps Pod, Explained</a> · <a href="ai-auditing.html">AI Auditing: What It Means for Your Business</a></p>
+        </article>
+
+        <footer>
+            <p>DSRVM Limited · Registered in England &amp; Wales · <a href="https://dsrvmltd.co.uk/privacy-policy.html">Privacy</a> · <a href="https://dsrvmltd.co.uk/terms.html">Terms</a></p>
+        </footer>
+    </div>
+</body>
+</html>
