@@ -13,6 +13,8 @@
  *   - every inline JSON-LD block parses as JSON
   *   - the HR Automation offer is present on the site
  *   - Cloudflare Pages deploy files present (_headers, wrangler.toml)
+ *   - contact form wiring intact (fields, EmailJS SDK, _headers CSP allows EmailJS)
+ *   - CDN SRI pins match the expected digests for pinned versions (offline)
  */
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -37,6 +39,15 @@ const check = (label, fn) => {
     console.error(`FAIL  ${label}: ${err.message}`);
   }
 };
+
+// CDN pins: url -> expected sha384 digest (verified against live CDN 2026-12-13, GRA-34).
+// If a CDN file changes content, update here deliberately — never delete the pin silently.
+const CDN_SRI_PINS = [
+  ['https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css', 'sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH'],
+  ['https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js', 'sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz'],
+  ['https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js', 'sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS'],
+  ['https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css', 'sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI'],
+];
 
 console.log('DSRVM site static checks');
 
@@ -124,7 +135,48 @@ check('HR Automation offer is present', () => {
   assert.ok(sitemapLocs.some((l) => l.includes('#hr-automation')), 'sitemap missing #hr-automation');
 });
 
-// 8. expected files present
+// 8. contact form wiring (GRA-34): every name contact.js relies on must exist,
+//    the EmailJS SDK script must load, and _headers CSP must allow the EmailJS API.
+check('contact form wiring intact', () => {
+  const contact = read(join(ROOT, 'contact.html'));
+  const contactJs = read(join(ROOT, 'js/contact.js'));
+  assert.ok(/<form[^>]*id="contactForm"/.test(contact), 'contact.html missing #contactForm');
+  for (const name of ['firstName', 'lastName', 'email', 'company', 'phone', 'service', 'budget', 'message', 'howFound', 'gdprConsent', 'marketingConsent']) {
+    assert.ok(new RegExp(`name="${name}"`).test(contact), `contact.html missing form field name="${name}"`);
+    assert.ok(contactJs.includes(`'${name}'`) || contactJs.includes(`"${name}"`) || contactJs.includes(name), `js/contact.js does not reference ${name}`);
+  }
+  assert.ok(/@emailjs\/browser@4\/dist\/email\.min\.js/.test(contact), 'contact.html missing EmailJS SDK script');
+  assert.ok(/js\/contact\.js/.test(contact), 'contact.html missing js/contact.js script');
+  const headers = read(join(ROOT, '_headers'));
+  assert.ok(/connect-src[^;]*https:\/\/api\.emailjs\.com/.test(headers), '_headers CSP connect-src must allow https://api.emailjs.com');
+});
+
+// 9. CDN SRI pins: every pinned CDN resource must carry integrity + crossorigin,
+//    the digest must match the known-good pin (catches GRA-34 wrong-hash regression),
+//    and no integrity hash may appear without its pin being listed here.
+check('CDN SRI pins match known-good digests', () => {
+  const pinned = new Map(CDN_SRI_PINS);
+  for (const f of htmlFiles) {
+    const html = read(join(ROOT, f));
+    for (const [, tag] of html.matchAll(/<(script|link)\b[^>]*>/gi)) void tag;
+    for (const m of html.matchAll(/<[^>]*(?:src|href)="(https?:\/\/[^"]+)"[^>]*>/g)) {
+      const tag = m[0];
+      const url = m[1];
+      if (!pinned.has(url)) continue;
+      assert.ok(/integrity="sha384-[^"]+"/.test(tag), `${f}: ${url} missing integrity`);
+      assert.ok(/crossorigin=/.test(tag), `${f}: ${url} missing crossorigin`);
+      const actual = tag.match(/integrity="(sha384-[^"]+)"/)[1];
+      assert.strictEqual(actual, pinned.get(url), `${f}: SRI mismatch for ${url}\n  pinned ${pinned.get(url)}\n  actual ${actual}`);
+    }
+    for (const m of html.matchAll(/integrity="(sha384-[^"]+)"/g)) {
+      const url = (html.slice(Math.max(0, m.index - 200), m.index).match(/(?:src|href)="(https?:\/\/[^"]+)"/) || [])[1];
+      if (url && pinned.has(url)) continue;
+      assert.fail(`${f}: unmanaged SRI integrity found near ${url || 'unknown url'}: ${m[1]}`);
+    }
+  }
+});
+
+// 10. expected files present
 check('expected deploy files present', () => {
   for (const f of ['robots.txt', 'sitemap.xml', 'CNAME', 'BingSiteAuth.xml', '_headers', 'wrangler.toml']) {
     assert.ok(existsSync(join(ROOT, f)), `missing ${f}`);
